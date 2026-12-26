@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUSKA | Gastronomía Peruana</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #29251f;
+        }
+
+        header {
+            background: #242820;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: #d9b77a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d9b77a;
+        }
+
+        .hero {
+            min-height: 570px;
+            background:
+                linear-gradient(rgba(0,0,0,.48), rgba(0,0,0,.48)),
+                url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(45px, 7vw, 75px);
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 28px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #c69b5d;
+            color: #242820;
+            padding: 14px 28px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 75px 8%;
+            text-align: center;
+        }
+
+        .subtitulo {
+            color: #b28a50;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .historia p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            color: #666;
+        }
+
+        .platos {
+            background: #eee8dc;
+        }
+
+        .contenedor-platos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .plato {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 5px 18px rgba(0,0,0,.07);
+        }
+
+        .plato img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .plato-info {
+            padding: 20px;
+        }
+
+        .plato h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 8px;
+        }
+
+        .plato p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .contacto {
+            background: #242820;
+            color: white;
+        }
+
+        .contacto p {
+            color: #ddd;
+            margin: 12px 0 25px;
+        }
+
+        footer {
+            background: #191d17;
+            color: #aaa;
+            text-align: center;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            section {
+                padding: 55px 6%;
+            }
+
+            h2 {
+                font-size: 31px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">KUSKA.</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#historia">Nosotros</a>
+            <a href="#carta">Nuestra carta</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div>
+            <p>EL SABOR DE NUESTRA TIERRA</p>
+            <h1>Tradición que nos une</h1>
+            <p>Descubre la esencia de la gastronomía peruana.</p>
+            <a href="#carta" class="btn">Descubrir nuestra carta</a>
+        </div>
+    </section>
+
+    <section class="historia" id="historia">
+        <div class="subtitulo">Nuestra esencia</div>
+        <h2>Una experiencia peruana</h2>
+        <p>
+            En KUSKA celebramos la riqueza de nuestra gastronomía.
+            Inspirados en nuestras raíces, combinamos sabores,
+            ingredientes y tradición para ofrecer una experiencia
+            especial en cada plato.
+        </p>
+    </section>
+
+    <section class="platos" id="carta">
+        <div class="subtitulo">Nuestros sabores</div>
+        <h2>Platos destacados</h2>
+
+        <div class="contenedor-platos">
+
+            <div class="plato">
+                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=700" alt="Lomo saltado">
+                <div class="plato-info">
+                    <h3>Lomo saltado</h3>
+                    <p>Un clásico peruano lleno de sabor y tradición.</p>
+                </div>
+            </div>
+
+            <div class="plato">
+                <img src="https://images.unsplash.com/photo-1535399831218-d5bd36d1a6b3?w=700" alt="Ceviche">
+                <div class="plato-info">
+                    <h3>Ceviche peruano</h3>
+                    <p>Frescura y sabor inspirados en nuestra costa.</p>
+                </div>
+            </div>
+
+            <div class="plato">
+                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Plato peruano">
+                <div class="plato-info">
+                    <h3>Sabores de casa</h3>
+                    <p>Una propuesta inspirada en la cocina tradicional.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="subtitulo">Momentos especiales</div>
+        <h2>Galería KUSKA</h2>
+
+        <div class="galeria">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700" alt="Restaurante">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700" alt="Mesa de restaurante">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700" alt="Comida">
+        </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+        <div class="subtitulo">Te esperamos</div>
+        <h2>Comparte el sabor peruano</h2>
+        <p>Ven y descubre una experiencia gastronómica diferente.</p>
+        <a href="mailto:contacto@kuska-demo.com" class="btn">Contáctanos</a>
+    </section>
+
+    <footer>
+        <p>© 2026 KUSKA · Proyecto demostrativo creado por HARVEX</p>
+        <p>Diseño y desarrollo digital por HARVEX</p>
+    </footer>
+
+</body>
+</html>

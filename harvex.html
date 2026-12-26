@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>HARVEX | Soluciones Digitales</title>
+<meta name="description" content="HARVEX: diseño web, tiendas virtuales, catálogos digitales y soluciones tecnológicas para negocios.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#080d18;
+  --surface:#101a2b;
+  --surface2:#14233a;
+  --blue:#168cff;
+  --cyan:#25d9ff;
+  --white:#f5f8ff;
+  --muted:#9aabc2;
+  --line:rgba(255,255,255,.09);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+.container{width:min(1160px,90%);margin:auto}
+.section{padding:105px 0}
+.section-label{
+  color:var(--cyan);
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:15px;
+}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+  margin-bottom:18px;
+}
+.section-desc{color:var(--muted);line-height:1.8;max-width:650px}
+.gradient{
+  background:linear-gradient(90deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* NAVBAR */
+header{
+  position:fixed;
+  top:0;left:0;width:100%;
+  z-index:100;
+  background:rgba(8,13,24,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:27px;align-items:center}
+.nav-links a{font-size:13px;color:#c4d0e0;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-cta{
+  padding:12px 20px;
+  border-radius:8px;
+  background:var(--blue);
+  font-size:13px;
+  font-weight:700;
+}
+.menu-btn{
+  display:none;
+  background:none;border:0;color:white;font-size:27px;
+}
+
+/* HERO */
+.hero{
+  min-height:750px;
+  padding:165px 0 100px;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 80% 45%,rgba(0,116,255,.18),transparent 40%),
+    radial-gradient(ellipse at 10% 80%,rgba(0,215,255,.08),transparent 40%);
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:60px;
+  align-items:center;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:1px solid rgba(37,217,255,.25);
+  background:rgba(37,217,255,.07);
+  padding:9px 15px;
+  border-radius:50px;
+  color:var(--cyan);
+  font-size:12px;
+  margin-bottom:27px;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--cyan);
+  box-shadow:0 0 12px var(--cyan);
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(44px,6.5vw,76px);
+  line-height:1.04;
+  letter-spacing:-3px;
+  margin-bottom:25px;
+}
+.hero p{
+  max-width:540px;
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:32px;
+}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px 23px;
+  border-radius:8px;
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+}
+.btn-primary{
+  background:linear-gradient(100deg,var(--blue),#0871dc);
+  box-shadow:0 8px 30px rgba(22,140,255,.2);
+}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 12px 35px rgba(22,140,255,.35)}
+.btn-outline{border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan)}
+.hero-note{margin-top:35px;color:#71839c;font-size:12px}
+.hero-visual{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:390px;
+}
+.orbit{
+  width:320px;height:320px;
+  border:1px solid rgba(37,217,255,.2);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 90px rgba(22,140,255,.12),inset 0 0 70px rgba(22,140,255,.07);
+  animation:float 5s ease-in-out infinite;
+}
+.orbit:before,.orbit:after{
+  content:"";position:absolute;
+  width:390px;height:390px;
+  border:1px solid rgba(22,140,255,.12);
+  border-radius:50%;
+}
+.orbit:after{width:450px;height:450px;border-style:dashed}
+.core{
+  width:170px;height:170px;border-radius:35px;
+  background:linear-gradient(145deg,#152f51,#091426);
+  border:1px solid rgba(37,217,255,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:75px;font-weight:800;
+  color:var(--cyan);
+  box-shadow:0 0 60px rgba(22,140,255,.25);
+}
+.core span{color:white}
+.float-card{
+  position:absolute;
+  padding:13px 17px;
+  background:#101d31;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:12px;
+  color:#dcecff;
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+.card-one{top:35px;right:0}
+.card-two{bottom:35px;left:0}
+
+/* STATS */
+.stats{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:#0b1321;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center;padding:30px 15px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{font:700 28px 'Space Grotesk';display:block;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* SERVICES */
+.section-head{text-align:center;margin-bottom:55px}
+.section-head .section-desc{margin:auto}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.service{
+  background:linear-gradient(145deg,#111d30,#0c1524);
+  border:1px solid var(--line);
+  padding:30px;
+  border-radius:15px;
+  transition:.3s;
+}
+.service:hover{transform:translateY(-7px);border-color:rgba(37,217,255,.4)}
+.service-icon{
+  width:53px;height:53px;border-radius:13px;
+  display:grid;place-items:center;
+  font-size:24px;
+  background:rgba(22,140,255,.12);
+  margin-bottom:23px;
+}
+.service h3{font:600 19px 'Space Grotesk';margin-bottom:12px}
+.service p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}
+.about-panel{
+  background:linear-gradient(145deg,#122541,#0d1728);
+  border:1px solid var(--line);
+  padding:42px;border-radius:18px;
+  position:relative;overflow:hidden;
+}
+.about-panel:after{
+  content:"H";
+  position:absolute;right:-15px;bottom:-75px;
+  font:800 260px 'Space Grotesk';
+  color:rgba(22,140,255,.06);
+}
+.about-panel h3{font:600 24px 'Space Grotesk';margin-bottom:15px}
+.about-panel p{color:var(--muted);font-size:14px;line-height:1.9}
+.values{display:grid;gap:15px;margin-top:27px}
+.value{display:flex;gap:13px;align-items:center;font-size:13px;color:#d8e6f8}
+.check{color:var(--cyan);font-size:19px}
+
+/* PORTFOLIO */
+.portfolio{background:#0b1321}
+.portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.project{
+  border:1px solid var(--line);
+  background:#101b2c;
+  border-radius:15px;
+  overflow:hidden;
+  transition:.3s;
+}
+.project:hover{transform:translateY(-6px);border-color:rgba(37,217,255,.35)}
+.project-cover{
+  height:210px;
+  display:grid;place-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.project-cover:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%);
+}
+.project-cover strong{
+  position:relative;
+  font:700 35px 'Space Grotesk';
+  letter-spacing:3px;
+}
+.kuska{background:linear-gradient(135deg,#593c27,#bd8752)}
+.verona{background:linear-gradient(135deg,#302b29,#9d8974)}
+.barber{background:linear-gradient(135deg,#111,#78602c)}
+.systems{background:linear-gradient(135deg,#061c3a,#087ed1)}
+.project-info{padding:25px}
+.project-info small{color:var(--cyan);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.project-info h3{font:600 21px 'Space Grotesk';margin:9px 0}
+.project-info p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:19px}
+.project-link{color:var(--cyan);font-size:13px;font-weight:700}
+.project-link:hover{text-decoration:underline}
+
+/* PROCESS */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-top:50px}
+.step{padding:25px 20px;border-left:2px solid var(--blue);background:rgba(255,255,255,.025)}
+.step-num{font:700 28px 'Space Grotesk';color:var(--cyan);margin-bottom:20px}
+.step h3{font-size:16px;margin-bottom:10px}
+.step p{font-size:12px;color:var(--muted);line-height:1.8}
+
+/* PLANS */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.plan{
+  background:#101a2a;border:1px solid var(--line);
+  border-radius:15px;padding:30px;
+}
+.plan.featured{border-color:var(--blue);box-shadow:0 0 35px rgba(22,140,255,.1)}
+.plan-tag{color:var(--cyan);font-size:11px;text-transform:uppercase;letter-spacing:2px}
+.plan h3{font:600 23px 'Space Grotesk';margin:14px 0}
+.plan p{font-size:12px;color:var(--muted);line-height:1.7;min-height:43px}
+.plan-price{font:700 30px 'Space Grotesk';margin:22px 0}
+.plan-price small{font:400 12px 'DM Sans';color:var(--muted)}
+.plan ul{list-style:none;display:grid;gap:13px;margin:25px 0}
+.plan li{font-size:12px;color:#d3dfed}
+.plan li:before{content:"✓";color:var(--cyan);margin-right:10px}
+.plan .btn{width:100%}
+.price-note{font-size:12px;color:var(--muted);text-align:center;margin-top:25px;line-height:1.8}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:45px auto 0;display:grid;gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:10px;background:#101a2a;overflow:hidden}
+.faq-question{
+  width:100%;padding:20px;
+  background:none;border:0;color:white;
+  display:flex;justify-content:space-between;text-align:left;
+  font-size:14px;font-weight:700;
+}
+.faq-answer{display:none;padding:0 20px 20px;color:var(--muted);font-size:13px;line-height:1.8}
+.faq-item.open .faq-answer{display:block}
+.faq-item.open .plus{transform:rotate(45deg)}
+.plus{color:var(--cyan);font-size:22px;transition:.3s}
+
+/* CONTACT */
+.contact-box{
+  padding:60px;
+  border:1px solid rgba(37,217,255,.2);
+  border-radius:20px;
+  background:radial-gradient(ellipse at 90% 10%,rgba(22,140,255,.2),transparent 50%),#101b2d;
+  text-align:center;
+}
+.contact-box .section-desc{margin:0 auto 30px}
+.contact-actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{padding:55px 0 25px;border-top:1px solid var(--line);background:#070c15}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px}
+.footer-about p{max-width:330px;color:var(--muted);font-size:13px;line-height:1.8;margin-top:15px}
+footer h4{font-size:14px;margin-bottom:18px}
+.footer-links{display:grid;gap:12px}
+.footer-links a{font-size:12px;color:var(--muted)}
+.footer-links a:hover{color:var(--cyan)}
+.copyright{border-top:1px solid var(--line);padding-top:22px;color:#71839c;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+@media(max-width:900px){
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .hero-visual{min-height:420px}
+ .services-grid{grid-template-columns:repeat(2,1fr)}
+ .process-grid{grid-template-columns:repeat(2,1fr)}
+ .plans-grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ .nav-links{
+   display:none;position:absolute;top:78px;left:0;width:100%;
+   padding:25px 5%;background:#0b1422;
+   flex-direction:column;align-items:flex-start;gap:22px;
+   border-bottom:1px solid var(--line)
+ }
+ .nav-links.active{display:flex}
+ .menu-btn{display:block}
+ .nav-cta{display:none}
+ .hero{padding-top:135px}
+ .hero h1{letter-spacing:-2px}
+ .hero-visual{transform:scale(.8);margin:-20px 0}
+ .stats-grid{grid-template-columns:1fr}
+ .stat{border-right:0;border-bottom:1px solid var(--line)}
+ .services-grid,.portfolio-grid,.process-grid{grid-template-columns:1fr}
+ .about-panel{padding:28px}
+ .contact-box{padding:35px 22px}
+ .footer-grid{grid-template-columns:1fr}
+ .section{padding:75px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container nav">
+  <a href="#inicio" class="logo">HARV<span>EX</span></a>
+  <nav class="nav-links" id="navLinks">
+   <a href="#inicio">Inicio</a>
+   <a href="#nosotros">Nosotros</a>
+   <a href="#servicios">Servicios</a>
+   <a href="#proyectos">Proyectos</a>
+   <a href="#planes">Planes</a>
+   <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="nav-cta" href="#contacto">Hablemos →</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+ <div class="container hero-grid">
+  <div>
+   <div class="pill"><span class="dot"></span> SOLUCIONES DIGITALES</div>
+   <h1>Transformamos<br>ideas en <span class="gradient">experiencias</span><br>digitales.</h1>
+   <p>
+    En HARVEX desarrollamos soluciones digitales para negocios y emprendedores.
+    Creamos páginas web, tiendas virtuales y herramientas tecnológicas
+    que ayudan a llevar tus ideas al siguiente nivel.
+   </p>
+   <div class="actions">
+    <a href="#proyectos" class="btn btn-primary">Explorar proyectos ↗</a>
+    <a href="#servicios" class="btn btn-outline">Conocer servicios</a>
+   </div>
+   <div class="hero-note">INNOVACIÓN QUE IMPULSA TUS IDEAS.</div>
+  </div>
+  <div class="hero-visual">
+   <div class="orbit"><div class="core">H<span>.</span></div></div>
+   <div class="float-card card-one">✦ Diseño & Tecnología</div>
+   <div class="float-card card-two">⌘ Soluciones digitales</div>
+  </div>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="container stats-grid">
+  <div class="stat"><strong>05</strong><span>Áreas de servicio</span></div>
+  <div class="stat"><strong>04</strong><span>Proyectos de demostración</span></div>
+  <div class="stat"><strong>100%</strong><span>Enfoque en innovación</span></div>
+ </div>
+</section>
+
+<section class="section" id="servicios">
+ <div class="container">
+  <div class="section-head">
+   <div class="section-label">LO QUE HACEMOS</div>
+   <h2 class="section-title">Soluciones para hacer<br><span class="gradient">crecer tu negocio.</span></h2>
+   <p class="section-desc">Combinamos creatividad, diseño y tecnología para crear experiencias digitales útiles y atractivas.</p>
+  </div>
+  <div class="services-grid">
+   <article class="service"><div class="service-icon">⌘</div><h3>Páginas web</h3><p>Diseñamos sitios modernos y adaptables para presentar negocios, servicios y marcas en internet.</p></article>
+   <article class="service"><div class="service-icon">▤</div><h3>Catálogos digitales</h3><p>Organizamos productos y servicios en catálogos visuales fáciles de consultar y compartir.</p></article>
+   <article class="service"><div class="service-icon">✧</div><h3>Diseño publicitario</h3><p>Diseñamos piezas visuales para promociones, campañas y comunicación de marca.</p></article>
+   <article class="service"><div class="service-icon">🛒</div><h3>Tiendas virtuales</h3><p>Experiencias de comercio electrónico para mostrar productos y facilitar pedidos en línea.</p></article>
+   <article class="service"><div class="service-icon">▦</div><h3>Aplicaciones web</h3><p>Herramientas digitales para organizar información, procesos y actividades de negocios.</p></article>
+   <article class="service"><div class="service-icon">✦</div><h3>Soluciones a medida</h3><p>Analizamos cada idea para proponer una solución digital acorde a sus necesidades.</p></article>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="nosotros" style="background:#0b1321">
+ <div class="container about-grid">
+  <div>
+   <div class="section-label">CONOCE HARVEX</div>
+   <h2 class="section-title">Tecnología con visión.<br><span class="gradient">Ideas con propósito.</span></h2>
+   <p class="section-desc">
+    HARVEX es una marca enfocada en el diseño y desarrollo de soluciones digitales.
+    Nuestro objetivo es ayudar a negocios y emprendedores a aprovechar las oportunidades
+    que ofrece la tecnología.
+   </p>
+   <div class="values">
+    <div class="value"><span class="check">✦</span> Creatividad e innovación</div>
+    <div class="value"><span class="check">✦</span> Diseño moderno y funcional</div>
+    <div class="value"><span class="check">✦</span> Soluciones centradas en el usuario</div>
+    <div class="value"><span class="check">✦</span> Mejora y aprendizaje constante</div>
+   </div>
+  </div>
+  <div class="about-panel">
+   <div class="section-label">NUESTRA VISIÓN</div>
+   <h3>Construir un futuro más digital.</h3>
+   <p>Buscamos convertirnos en una marca reconocida por desarrollar experiencias digitales creativas, accesibles y útiles para empresas, emprendedores y comunidades.</p>
+   <br>
+   <div class="section-label">NUESTRA MISIÓN</div>
+   <h3>Hacer que las ideas avancen.</h3>
+   <p>Crear soluciones tecnológicas que comuniquen, conecten y ayuden a resolver necesidades reales.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section portfolio" id="proyectos">
+ <div class="container">
+  <div class="section-head">
+   <div class="section-label">NUESTRO PORTAFOLIO</div>
+   <h2 class="section-title">Ideas convertidas<br>en <span class="gradient">proyectos.</span></h2>
+   <p class="section-desc">Explora nuestros proyectos de demostración y descubre distintas posibilidades digitales.</p>
+  </div>
+  <div class="portfolio-grid">
+   <article class="project">
+    <div class="project-cover kuska"><strong>KUSKA</strong></div>
+    <div class="project-info"><small>Gastronomía · Sitio web</small><h3>KUSKA Restaurante</h3><p>Una propuesta digital de comida peruana contemporánea, con una presentación elegante de su carta y concepto gastronómico.</p><a class="project-link" href="kuska.html">Ver demostración ↗</a></div>
+   </article>
+   <article class="project">
+    <div class="project-cover verona"><strong>VÉRONA</strong></div>
+    <div class="project-info"><small>Moda · Tienda virtual</small><h3>VÉRONA Fashion</h3><p>Una tienda virtual conceptual para presentar colecciones, explorar productos y simular un carrito de compras.</p><a class="project-link" href="fashion.html">Ver demostración ↗</a></div>
+   </article>
+   <article class="project">
+    <div class="project-cover barber"><strong>BLACKSTONE</strong></div>
+    <div class="project-info"><small>Estilo · Barbería</small><h3>BLACKSTONE BARBER</h3><p>Una experiencia web de estilo premium para una barbería, con servicios, galería y contacto.</p><a class="project-link" href="barber.html">Ver demostración ↗</a></div>
+   </article>
+   <article class="project">
+    <div class="project-cover systems"><strong>HARVEX SYSTEMS</strong></div>
+    <div class="project-info"><small>Gestión · Aplicación web</small><h3>HARVEX SYSTEMS</h3><p>Un prototipo de panel de gestión para visualizar productos, clientes, pedidos y estadísticas.</p><a class="project-link" href="systems.html">Ver demostración ↗</a></div>
+   </article>
+  </div>
+  <p style="text-align:center;color:var(--muted);font-size:11px;margin-top:25px">Los cuatro proyectos son demostraciones conceptuales desarrolladas para nuestro portafolio.</p>
+ </div>
+</section>
+
+<section class="section" id="proceso">
+ <div class="container">
+  <div class="section-head">
+   <div class="section-label">CÓMO TRABAJAMOS</div>
+   <h2 class="section-title">De la idea al <span class="gradient">resultado.</span></h2>
+   <p class="section-desc">Un proceso claro para desarrollar cada proyecto de manera organizada.</p>
+  </div>
+  <div class="process-grid">
+   <div class="step"><div class="step-num">01</div><h3>Conversamos</h3><p>Conocemos tu negocio, tus objetivos y lo que necesitas.</p></div>
+   <div class="step"><div class="step-num">02</div><h3>Planificamos</h3><p>Definimos el alcance, el diseño, los tiempos y la propuesta.</p></div>
+   <div class="step"><div class="step-num">03</div><h3>Desarrollamos</h3><p>Construimos y revisamos la solución digital acordada.</p></div>
+   <div class="step"><div class="step-num">04</div><h3>Entregamos</h3><p>Publicamos o entregamos el proyecto y explicamos su funcionamiento.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="planes" style="background:#0b1321">
+ <div class="container">
+  <div class="section-head">
+   <div class="section-label">OPCIONES DE SERVICIO</div>
+   <h2 class="section-title">Planes pensados<br><span class="gradient">para cada idea.</span></h2>
+   <p class="section-desc">Precios referenciales de demostración. Cada propuesta se confirma según las necesidades y el alcance del proyecto.</p>
+  </div>
+  <div class="plans-grid">
+   <article class="plan">
+    <div class="plan-tag">Esencial</div><h3>Presencia digital</h3>
+    <p>Para negocios que necesitan comenzar a presentarse en internet.</p>
+    <div class="plan-price">Consultar <small>/ proyecto</small></div>
+    <ul><li>Sitio web informativo</li><li>Diseño adaptable</li><li>Secciones principales</li><li>Botón de contacto</li></ul>
+    <a href="#contacto" class="btn btn-outline">Solicitar propuesta</a>
+   </article>
+   <article class="plan featured">
+    <div class="plan-tag">Profesional</div><h3>Experiencia digital</h3>
+    <p>Para marcas que buscan una presentación más completa.</p>
+    <div class="plan-price">Consultar <small>/ proyecto</small></div>
+    <ul><li>Diseño personalizado</li><li>Secciones ampliadas</li><li>Galería o catálogo</li><li>Integración de contacto</li><li>Revisión y publicación</li></ul>
+    <a href="#contacto" class="btn btn-primary">Solicitar propuesta</a>
+   </article>
+   <article class="plan">
+    <div class="plan-tag">A medida</div><h3>Solución avanzada</h3>
+    <p>Para proyectos con funciones y necesidades específicas.</p>
+    <div class="plan-price">Cotización <small>personalizada</small></div>
+    <ul><li>Tiendas virtuales</li><li>Aplicaciones web</li><li>Funciones personalizadas</li><li>Planificación técnica</li><li>Soporte según acuerdo</li></ul>
+    <a href="#contacto" class="btn btn-outline">Conversar sobre mi idea</a>
+   </article>
+  </div>
+  <p class="price-note">El alojamiento, dominio, mantenimiento y servicios externos se cotizan por separado cuando corresponda. Todo precio y alcance se acuerda antes de comenzar.</p>
+ </div>
+</section>
+
+<section class="section" id="faq">
+ <div class="container">
+  <div class="section-head">
+   <div class="section-label">PREGUNTAS FRECUENTES</div>
+   <h2 class="section-title">Resolvemos tus <span class="gradient">dudas.</span></h2>
+  </div>
+  <div class="faq-list">
+   <div class="faq-item"><button class="faq-question">¿Qué tipo de páginas web desarrollan?<span class="plus">+</span></button><div class="faq-answer">Desarrollamos sitios informativos, páginas para negocios, catálogos, tiendas virtuales y prototipos de aplicaciones web. Las funciones se definen según cada proyecto.</div></div>
+   <div class="faq-item"><button class="faq-question">¿Cuánto demora un proyecto?<span class="plus">+</span></button><div class="faq-answer">Depende de la complejidad, el contenido y las funciones solicitadas. El plazo se comunica en la propuesta antes de iniciar.</div></div>
+   <div class="faq-item"><button class="faq-question">¿Puedo solicitar cambios?<span class="plus">+</span></button><div class="faq-answer">Sí. La propuesta debe indicar cuántas rondas de revisión incluye y qué cambios adicionales podrían tener un costo.</div></div>
+   <div class="faq-item"><button class="faq-question">¿El mantenimiento está incluido?<span class="plus">+</span></button><div class="faq-answer">Puede contratarse como servicio separado. Su alcance, frecuencia y precio se acuerdan previamente.</div></div>
+   <div class="faq-item"><button class="faq-question">¿Puedo tener mi propio dominio?<span class="plus">+</span></button><div class="faq-answer">Sí. Se puede configurar un dominio personalizado. El costo de registro y renovación se informa por separado.</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACTO POR WHATSAPP -->
+<section class="section" id="contacto">
+ <div class="container">
+  <div class="contact-box">
+   <div class="section-label">EMPECEMOS ALGO NUEVO</div>
+   <h2 class="section-title">Tu próxima idea<br><span class="gradient">puede comenzar aquí.</span></h2>
+   <p class="section-desc">Cuéntanos qué tienes en mente. Podemos conversar sobre tu negocio y explorar una solución digital.</p>
+   <div class="contact-actions">
+    <a
+      href="https://wa.me/51918759317?text=Hola%2C%20estoy%20interesado%20en%20los%20servicios%20de%20HARVEX."
+      class="btn btn-primary"
+      target="_blank"
+      rel="noopener noreferrer">
+      Contactar por WhatsApp ↗
+    </a>
+    <a href="#servicios" class="btn btn-outline">Explorar servicios</a>
+   </div>
+   <p style="font-size:11px;color:var(--muted);margin-top:23px">
+    Atención y consultas a través de WhatsApp.
+   </p>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-about">
+    <a href="#inicio" class="logo">HARV<span>EX</span></a>
+    <p>Innovación que impulsa tus ideas. Diseño, creatividad y tecnología para construir experiencias digitales.</p>
+   </div>
+   <div><h4>Explorar</h4><div class="footer-links"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#proyectos">Proyectos</a><a href="#planes">Planes</a></div></div>
+   <div><h4>Información</h4><div class="footer-links"><a href="#proceso">Proceso de trabajo</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a></div></div>
+  </div>
+  <div class="copyright">
+   <span>© <span id="year"></span> HARVEX. Todos los derechos reservados.</span>
+   <span>INNOVACIÓN · DISEÑO · TECNOLOGÍA</span>
+  </div>
+ </div>
+</footer>
+
+<script>
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('active');
+ menuBtn.textContent=navLinks.classList.contains('active')?'×':'☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('active');
+  menuBtn.textContent='☰';
+ });
+});
+
+document.querySelectorAll('.faq-question').forEach(button=>{
+ button.addEventListener('click',()=>{
+  button.parentElement.classList.toggle('open');
+ });
+});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

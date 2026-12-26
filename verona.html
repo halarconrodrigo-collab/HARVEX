@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HARVEX SYSTEMS | Business Management</title>
+
+<style>
+:root{
+ --bg:#080e1a;
+ --panel:#101a2b;
+ --panel2:#142139;
+ --blue:#2675ff;
+ --cyan:#27c7e8;
+ --text:#f2f6ff;
+ --muted:#8796ad;
+ --border:#24334c;
+ --green:#22c993;
+ --red:#f16b79;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{
+ width:245px;
+ background:#0b1424;
+ border-right:1px solid var(--border);
+ padding:25px 16px;
+ position:fixed;
+ height:100vh;
+ display:flex;
+ flex-direction:column;
+ z-index:5;
+}
+.brand{padding:5px 10px 35px}
+.brand h2{font-size:22px;letter-spacing:2px}
+.brand span{color:var(--blue)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:7px}
+.menu-title{
+ color:#62738c;
+ font-size:10px;
+ letter-spacing:2px;
+ padding:12px;
+}
+.nav-btn{
+ width:100%;
+ display:flex;
+ gap:13px;
+ align-items:center;
+ text-align:left;
+ background:transparent;
+ color:#a8b6ca;
+ border:0;
+ padding:13px;
+ border-radius:9px;
+ margin:3px 0;
+ transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+ background:#182b4b;
+ color:white;
+}
+.nav-btn.active{border-left:3px solid var(--blue)}
+.nav-btn .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;padding:12px;color:var(--muted);font-size:11px;line-height:1.8}
+.main{margin-left:245px;width:calc(100% - 245px)}
+.topbar{
+ height:75px;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:0 35px;
+ background:#0b1424;
+}
+.topbar small{color:var(--muted)}
+.user{display:flex;align-items:center;gap:12px}
+.avatar{
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ width:37px;height:37px;border-radius:50%;
+ display:grid;place-items:center;font-weight:bold;
+}
+.content{padding:32px 35px}
+.page{display:none}
+.page.active{display:block}
+.page-header{
+ display:flex;justify-content:space-between;align-items:center;
+ margin-bottom:28px;gap:15px;flex-wrap:wrap;
+}
+.page-header h1{font-size:25px}
+.page-header p{color:var(--muted);font-size:13px;margin-top:8px}
+.primary{
+ background:var(--blue);border:0;color:white;
+ padding:12px 17px;border-radius:7px;
+}
+.primary:hover{background:#155cdb}
+.cards{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:16px;margin-bottom:22px;
+}
+.card{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;padding:20px;
+}
+.card-label{color:var(--muted);font-size:12px}
+.card-value{font-size:27px;font-weight:bold;margin:14px 0}
+.card-note{font-size:11px;color:var(--green)}
+.card-icon{
+ width:36px;height:36px;border-radius:9px;
+ background:#1c3156;display:grid;place-items:center;
+ margin-bottom:15px;
+}
+.grid-main{
+ display:grid;grid-template-columns:1.6fr 1fr;gap:17px;
+}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;padding:22px;margin-bottom:18px;
+ min-width:0;
+}
+.panel h3{font-size:15px;margin-bottom:20px}
+.chart{height:225px;width:100%;display:block}
+.legend{display:flex;gap:18px;color:var(--muted);font-size:11px;margin-top:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.activity{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--border)}
+.activity:last-child{border:0}
+.activity-icon{
+ width:35px;height:35px;display:grid;place-items:center;
+ background:#1c3156;border-radius:9px;flex-shrink:0;
+}
+.activity p{font-size:12px;line-height:1.6}
+.activity small{color:var(--muted)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:530px}
+th,td{text-align:left;padding:15px 12px;border-bottom:1px solid var(--border);font-size:12px}
+th{color:var(--muted);font-weight:normal}
+.status{padding:6px 9px;border-radius:20px;font-size:10px}
+.done{background:#123e36;color:#4be1ad}
+.pending{background:#48371b;color:#ffcb71}
+.cancelled{background:#47232d;color:#ff8291}
+.action{background:transparent;color:var(--cyan);border:0;margin-right:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:12px;color:var(--muted)}
+.field input,.field select{
+ background:#0b1424;color:white;border:1px solid var(--border);
+ border-radius:7px;padding:12px;width:100%;
+}
+.form-actions{margin-top:20px;display:flex;gap:10px}
+.secondary{background:#24334c;color:white;border:0;padding:12px 16px;border-radius:7px}
+.empty{color:var(--muted);text-align:center;padding:25px}
+.mobile-menu{display:none;background:transparent;color:white;border:0;font-size:23px}
+@media(max-width:1050px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .grid-main{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;width:100%}
+ .mobile-menu{display:block}
+ .topbar{padding:0 17px}
+ .content{padding:23px 16px}
+ .cards{gap:10px}
+ .card{padding:14px}
+ .card-value{font-size:21px}
+ .form-grid{grid-template-columns:1fr}
+ .page-header h1{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+ <div class="brand">
+  <h2>HARV<span>EX</span></h2>
+  <small>SYSTEMS / BUSINESS</small>
+ </div>
+
+ <div class="menu-title">PRINCIPAL</div>
+ <button class="nav-btn active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+ <button class="nav-btn" data-page="products"><span class="ico">▣</span>Productos</button>
+ <button class="nav-btn" data-page="orders"><span class="ico">▤</span>Pedidos</button>
+ <button class="nav-btn" data-page="customers"><span class="ico">♙</span>Clientes</button>
+ <button class="nav-btn" data-page="sales"><span class="ico">◈</span>Ventas</button>
+
+ <div class="menu-title">SISTEMA</div>
+ <button class="nav-btn" data-page="reports"><span class="ico">▥</span>Estadísticas</button>
+
+ <div class="sidebar-bottom">
+  HARVEX SYSTEMS<br>
+  Versión demostrativa 1.0<br>
+  © 2026 HARVEX
+ </div>
+</aside>
+
+<main class="main">
+ <header class="topbar">
+  <div style="display:flex;align-items:center;gap:15px">
+   <button class="mobile-menu" id="mobileMenu">☰</button>
+   <div>
+    <strong id="topTitle">Dashboard</strong><br>
+    <small>Panel de administración</small>
+   </div>
+  </div>
+  <div class="user">
+   <div style="text-align:right">
+    <strong style="font-size:12px">Administrador</strong><br>
+    <small>Cuenta de demostración</small>
+   </div>
+   <div class="avatar">H</div>
+  </div>
+ </header>
+
+ <div class="content">
+
+ <!-- DASHBOARD -->
+ <section class="page active" id="dashboard">
+  <div class="page-header">
+   <div><h1>Resumen general</h1><p>Bienvenido a HARVEX SYSTEMS.</p></div>
+   <span class="status done">● Sistema activo</span>
+  </div>
+
+  <div class="cards">
+   <div class="card"><div class="card-icon">◈</div><div class="card-label">Ventas totales</div><div class="card-value" id="dashSales">S/ 0</div><div class="card-note">Datos registrados</div></div>
+   <div class="card"><div class="card-icon">▤</div><div class="card-label">Pedidos</div><div class="card-value" id="dashOrders">0</div><div class="card-note">Pedidos registrados</div></div>
+   <div class="card"><div class="card-icon">♙</div><div class="card-label">Clientes</div><div class="card-value" id="dashCustomers">0</div><div class="card-note">Clientes registrados</div></div>
+   <div class="card"><div class="card-icon">▣</div><div class="card-label">Productos</div><div class="card-value" id="dashProducts">0</div><div class="card-note">En inventario</div></div>
+  </div>
+
+  <div class="grid-main">
+   <div class="panel">
+    <h3>Resumen de ventas</h3>
+    <canvas class="chart" id="salesChart"></canvas>
+    <div class="legend"><span><i class="dot" style="background:#2675ff"></i>Ventas demostrativas</span></div>
+   </div>
+   <div class="panel">
+    <h3>Actividad reciente</h3>
+    <div id="activityList"></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <h3>Últimos pedidos</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Importe</th><th>Estado</th></tr></thead>
+    <tbody id="recentOrders"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- PRODUCTOS -->
+ <section class="page" id="products">
+  <div class="page-header">
+   <div><h1>Productos</h1><p>Administra el inventario de tu negocio.</p></div>
+   <button class="primary" onclick="showForm('productForm')">+ Nuevo producto</button>
+  </div>
+
+  <div class="panel" id="productForm" style="display:none">
+   <h3>Registrar producto</h3>
+   <form id="newProduct">
+    <div class="form-grid">
+     <div class="field"><label>Nombre</label><input id="productName" required placeholder="Ej. Camisa clásica"></div>
+     <div class="field"><label>Categoría</label><input id="productCategory" required placeholder="Ej. Ropa"></div>
+     <div class="field"><label>Precio (S/)</label><input id="productPrice" type="number" min="0.01" step="0.01" required></div>
+     <div class="field"><label>Stock</label><input id="productStock" type="number" min="0" step="1" required></div>
+    </div>
+    <div class="form-actions"><button class="primary">Guardar producto</button><button type="button" class="secondary" onclick="hideForm('productForm')">Cancelar</button></div>
+   </form>
+  </div>
+
+  <div class="panel">
+   <div class="table-wrap"><table>
+    <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acción</th></tr></thead>
+    <tbody id="productTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- PEDIDOS -->
+ <section class="page" id="orders">
+  <div class="page-header">
+   <div><h1>Pedidos</h1><p>Consulta y administra los pedidos.</p></div>
+   <button class="primary" onclick="showForm('orderForm')">+ Nuevo pedido</button>
+  </div>
+  <div class="panel" id="orderForm" style="display:none">
+   <h3>Registrar pedido</h3>
+   <form id="newOrder">
+    <div class="form-grid">
+     <div class="field"><label>Cliente</label><select id="orderCustomer" required></select></div>
+     <div class="field"><label>Producto</label><select id="orderProduct" required></select></div>
+     <div class="field"><label>Cantidad</label><input id="orderQuantity" type="number" min="1" value="1" required></div>
+    </div>
+    <div class="form-actions"><button class="primary">Registrar pedido</button><button type="button" class="secondary" onclick="hideForm('orderForm')">Cancelar</button></div>
+   </form>
+  </div>
+  <div class="panel">
+   <div class="table-wrap"><table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Producto</th><th>Total</th><th>Estado</th><th>Acción</th></tr></thead>
+    <tbody id="orderTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- CLIENTES -->
+ <section class="page" id="customers">
+  <div class="page-header">
+   <div><h1>Clientes</h1><p>Base de datos de clientes de demostración.</p></div>
+   <button class="primary" onclick="showForm('customerForm')">+ Nuevo cliente</button>
+  </div>
+  <div class="panel" id="customerForm" style="display:none">
+   <h3>Registrar cliente</h3>
+   <form id="newCustomer">
+    <div class="form-grid">
+     <div class="field"><label>Nombre completo</label><input id="customerName" required></div>
+     <div class="field"><label>Correo electrónico</label><input id="customerEmail" type="email" required></div>
+     <div class="field"><label>Teléfono</label><input id="customerPhone" required></div>
+    </div>
+    <div class="form-actions"><button class="primary">Guardar cliente</button><button type="button" class="secondary" onclick="hideForm('customerForm')">Cancelar</button></div>
+   </form>
+  </div>
+  <div class="panel">
+   <div class="table-wrap"><table>
+    <thead><tr><th>Cliente</th><th>Correo</th><th>Teléfono</th><th>Acción</th></tr></thead>
+    <tbody id="customerTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- VENTAS -->
+ <section class="page" id="sales">
+  <div class="page-header"><div><h1>Ventas</h1><p>Resumen de ingresos registrados.</p></div></div>
+  <div class="cards">
+   <div class="card"><div class="card-label">Ingresos totales</div><div class="card-value" id="totalSales">S/ 0</div></div>
+   <div class="card"><div class="card-label">Pedidos completados</div><div class="card-value" id="completedOrders">0</div></div>
+  </div>
+  <div class="panel">
+   <h3>Historial de ventas</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Pedido</th><th>Cliente</th><th>Importe</th><th>Estado</th></tr></thead>
+    <tbody id="salesTable"></tbody>
+   </table></div>
+  </div>
+ </section>
+
+ <!-- ESTADISTICAS -->
+ <section class="page" id="reports">
+  <div class="page-header"><div><h1>Estadísticas</h1><p>Indicadores del negocio.</p></div></div>
+  <div class="cards">
+   <div class="card"><div class="card-label">Productos registrados</div><div class="card-value" id="reportProducts">0</div></div>
+   <div class="card"><div class="card-label">Clientes registrados</div><div class="card-value" id="reportCustomers">0</div></div>
+   <div class="card"><div class="card-label">Pedidos totales</div><div class="card-value" id="reportOrders">0</div></div>
+   <div class="card"><div class="card-label">Stock total</div><div class="card-value" id="reportStock">0</div></div>
+  </div>
+  <div class="panel">
+   <h3>Inventario por producto</h3>
+   <div id="stockReport"></div>
+  </div>
+ </section>
+
+ </div>
+</main>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+let products=[
+ {id:1,name:"Camisa clásica",category:"Ropa",price:79,stock:15},
+ {id:2,name:"Pantalón urbano",category:"Ropa",price:110,stock:8},
+ {id:3,name:"Zapatillas",category:"Calzado",price:159,stock:12},
+ {id:4,name:"Bolso moderno",category:"Accesorios",price:89,stock:5}
+];
+
+let customers=[
+ {id:1,name:"Carlos Mendoza",email:"carlos@demo.com",phone:"999111222"},
+ {id:2,name:"Andrea Torres",email:"andrea@demo.com",phone:"999333444"},
+ {id:3,name:"Luis Ramírez",email:"luis@demo.com",phone:"999555666"}
+];
+
+let orders=[
+ {id:1001,customerId:1,productId:1,quantity:2,total:158,status:"Completado"},
+ {id:1002,customerId:2,productId:3,quantity:1,total:159,status:"Pendiente"},
+ {id:1003,customerId:3,productId:2,quantity:1,total:110,status:"Completado"}
+];
+
+function money(n){return "S/ "+Number(n).toFixed(2)}
+function customerName(id){return customers.find(c=>c.id===id)?.name||"Cliente eliminado"}
+function productName(id){return products.find(p=>p.id===id)?.name||"Producto eliminado"}
+function nextId(list){return Math.max(0,...list.map(x=>x.id))+1}
+
+function showForm(id){$(id).style.display="block"}
+function hideForm(id){$(id).style.display="none"}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  $(btn.dataset.page).classList.add("active");
+  $("topTitle").textContent=btn.textContent.trim();
+  $("sidebar").classList.remove("open");
+  renderAll();
+ });
+});
+
+$("mobileMenu").onclick=()=>$("sidebar").classList.toggle("open");
+
+$("newProduct").addEventListener("submit",e=>{
+ e.preventDefault();
+ products.push({
+  id:nextId(products),
+  name:$("productName").value.trim(),
+  category:$("productCategory").value.trim(),
+  price:Number($("productPrice").value),
+  stock:Number($("productStock").value)
+ });
+ e.target.reset();
+ hideForm("productForm");
+ renderAll();
+});
+
+$("newCustomer").addEventListener("submit",e=>{
+ e.preventDefault();
+ customers.push({
+  id:nextId(customers),
+  name:$("customerName").value.trim(),
+  email:$("customerEmail").value.trim(),
+  phone:$("customerPhone").value.trim()
+ });
+ e.target.reset();
+ hideForm("customerForm");
+ renderAll();
+});
+
+$("newOrder").addEventListener("submit",e=>{
+ e.preventDefault();
+ let customerId=Number($("orderCustomer").value);
+ let productId=Number($("orderProduct").value);
+ let quantity=Number($("orderQuantity").value);
+ let product=products.find(p=>p.id===productId);
+ if(!product||!customers.some(c=>c.id===customerId))return;
+ if(quantity<1||quantity>product.stock){
+  alert("Cantidad inválida o stock insuficiente.");
+  return;
+ }
+ orders.push({
+  id:nextId(orders),customerId,productId,quantity,
+  total:product.price*quantity,status:"Pendiente"
+ });
+ product.stock-=quantity;
+ e.target.reset();
+ hideForm("orderForm");
+ renderAll();
+});
+
+function changeStatus(id){
+ let order=orders.find(o=>o.id===id);
+ if(!order)return;
+ if(order.status==="Pendiente")order.status="Completado";
+ else if(order.status==="Completado")order.status="Pendiente";
+ renderAll();
+}
+
+function deleteItem(type,id){
+ if(!confirm("¿Deseas eliminar este registro?"))return;
+ if(type==="product")products=products.filter(x=>x.id!==id);
+ if(type==="customer")customers=customers.filter(x=>x.id!==id);
+ if(type==="order")orders=orders.filter(x=>x.id!==id);
+ renderAll();
+}
+
+function statusBadge(status){
+ let cls=status==="Completado"?"done":status==="Pendiente"?"pending":"cancelled";
+ return `<span class="status ${cls}">${status}</span>`;
+}
+
+function renderProducts(){
+ $("productTable").innerHTML=products.length?products.map(p=>`
+ <tr><td>${escapeHTML(p.name)}</td><td>${escapeHTML(p.category)}</td>
+ <td>${money(p.price)}</td><td>${p.stock}</td>
+ <td><button class="action" onclick="deleteItem('product',${p.id})">Eliminar</button></td></tr>
+ `).join(""):`<tr><td colspan="5" class="empty">No hay productos registrados.</td></tr>`;
+ $("orderProduct").innerHTML=products.filter(p=>p.stock>0).map(p=>
+ `<option value="${p.id}">${escapeHTML(p.name)} (${p.stock} disponibles)</option>`).join("");
+}
+
+function renderCustomers(){
+ $("customerTable").innerHTML=customers.length?customers.map(c=>`
+ <tr><td>${escapeHTML(c.name)}</td><td>${escapeHTML(c.email)}</td>
+ <td>${escapeHTML(c.phone)}</td>
+ <td><button class="action" onclick="deleteItem('customer',${c.id})">Eliminar</button></td></tr>
+ `).join(""):`<tr><td colspan="4" class="empty">No hay clientes registrados.</td></tr>`;
+ $("orderCustomer").innerHTML=customers.map(c=>
+ `<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
+}
+
+function renderOrders(){
+ $("orderTable").innerHTML=orders.length?orders.map(o=>`
+ <tr><td>#${o.id}</td><td>${escapeHTML(customerName(o.customerId))}</td>
+ <td>${escapeHTML(productName(o.productId))}</td><td>${money(o.total)}</td>
+ <td>${statusBadge(o.status)}</td>
+ <td><button class="action" onclick="changeStatus(${o.id})">Cambiar estado</button>
+ <button class="action" onclick="deleteItem('order',${o.id})">Eliminar</button></td></tr>
+ `).join(""):`<tr><td colspan="6" class="empty">No hay pedidos registrados.</td></tr>`;
+
+ $("recentOrders").innerHTML=orders.slice(-4).reverse().map(o=>`
+ <tr><td>#${o.id}</td><td>${escapeHTML(customerName(o.customerId))}</td>
+ <td>${money(o.total)}</td><td>${statusBadge(o.status)}</td></tr>`).join("");
+}
+
+function renderSales(){
+ const completed=orders.filter(o=>o.status==="Completado");
+ const total=completed.reduce((s,o)=>s+o.total,0);
+ $("totalSales").textContent=money(total);
+ $("completedOrders").textContent=completed.length;
+ $("salesTable").innerHTML=orders.map(o=>`
+ <tr><td>#${o.id}</td><td>${escapeHTML(customerName(o.customerId))}</td>
+ <td>${money(o.total)}</td><td>${statusBadge(o.status)}</td></tr>`).join("");
+ $("dashSales").textContent=money(total);
+ $("dashOrders").textContent=orders.length;
+ $("dashCustomers").textContent=customers.length;
+ $("dashProducts").textContent=products.length;
+}
+
+function renderReports(){
+ $("reportProducts").textContent=products.length;
+ $("reportCustomers").textContent=customers.length;
+ $("reportOrders").textContent=orders.length;
+ $("reportStock").textContent=products.reduce((s,p)=>s+p.stock,0);
+ $("stockReport").innerHTML=products.map(p=>`
+ <div style="margin:16px 0">
+  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px">
+   <span>${escapeHTML(p.name)}</span><span>${p.stock} unidades</span>
+  </div>
+  <div style="height:7px;background:#24334c;border-radius:9px;overflow:hidden">
+   <div style="height:100%;width:${Math.min(100,p.stock*5)}%;background:#2675ff"></div>
+  </div>
+ </div>`).join("")||'<p class="empty">Sin productos.</p>';
+}
+
+function renderActivity(){
+ let items=[
+ ...orders.slice(-3).reverse().map(o=>({icon:"▤",text:`Pedido #${o.id} registrado`,sub:customerName(o.customerId)})),
+ ...customers.slice(-2).reverse().map(c=>({icon:"♙",text:"Cliente registrado",sub:c.name}))
+ ];
+ $("activityList").innerHTML=items.length?items.map(a=>`
+ <div class="activity"><div class="activity-icon">${a.icon}</div>
+ <div><p>${escapeHTML(a.text)}</p><small>${escapeHTML(a.sub)}</small></div></div>
+ `).join(""):'<p class="empty">Sin actividad todavía.</p>';
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function drawChart(){
+ const canvas=$("salesChart");
+ const rect=canvas.getBoundingClientRect();
+ const ratio=window.devicePixelRatio||1;
+ canvas.width=Math.max(1,rect.width*ratio);
+ canvas.height=225*ratio;
+ const ctx=canvas.getContext("2d");
+ ctx.scale(ratio,ratio);
+ const w=rect.width,h=225;
+ const vals=orders.filter(o=>o.status==="Completado").map(o=>o.total);
+ const values=vals.length?[...vals]:[0];
+ const max=Math.max(200,...values)*1.2;
+ ctx.strokeStyle="#263750";ctx.fillStyle="#8796ad";
+ ctx.font="11px Arial";
+ for(let i=0;i<5;i++){
+  let y=15+i*43;
+  ctx.beginPath();ctx.moveTo(30,y);ctx.lineTo(w-5,y);ctx.stroke();
+  ctx.fillText(Math.round(max*(4-i)/4),2,y-4);
+ }
+ const gap=(w-55)/values.length;
+ values.forEach((v,i)=>{
+  let bh=(v/max)*165;
+  let x=38+i*gap;
+  let y=195-bh;
+  let grad=ctx.createLinearGradient(0,y,0,195);
+  grad.addColorStop(0,"#27c7e8");
+  grad.addColorStop(1,"#2675ff");
+  ctx.fillStyle=grad;
+  ctx.beginPath();
+  ctx.roundRect(x, y, Math.max(8,gap*.5), bh, 5);
+  ctx.fill();
+ });
+}
+
+function renderAll(){
+ renderProducts();
+ renderCustomers();
+ renderOrders();
+ renderSales();
+ renderReports();
+ renderActivity();
+ drawChart();
+}
+
+renderAll();
+window.addEventListener("resize",drawChart);
+</script>
+</body>
+</html>
